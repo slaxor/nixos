@@ -168,13 +168,64 @@
           ++ extraModules;
         };
 
+      inviteTargets = {
+        x86_64-iso = {
+          platform = "x86_64-linux";
+          image = "cd-dvd/installation-cd-minimal.nix";
+          format = "iso";
+        };
+        aarch64-iso = {
+          platform = "aarch64-linux";
+          image = "cd-dvd/installation-cd-minimal.nix";
+          format = "iso";
+        };
+        aarch64-sd = {
+          platform = "aarch64-linux";
+          image = "sd-card/sd-image-aarch64-installer.nix";
+          format = "sd";
+        };
+      };
+
+      inviteFormats = {
+        iso = {
+          module.invite.dir = "/iso";
+          build = cfg: cfg.system.build.isoImage;
+        };
+        sd = {
+          module = {
+            invite.dir = "/boot/firmware";
+            sdImage.compressImage = false;
+          };
+          build = cfg: cfg.system.build.sdImage;
+        };
+      };
+
+      inviteConfig = name: self.nixosConfigurations."invite-${name}".config;
+
+      inviteImages =
+        platform:
+        nixpkgs.lib.mapAttrs' (name: t: {
+          name = "invite-${name}";
+          value = inviteFormats.${t.format}.build (inviteConfig name);
+        }) (nixpkgs.lib.filterAttrs (_: t: t.platform == platform) inviteTargets);
+
     in
     {
       packages.x86_64-linux = {
         installer-iso = self.nixosConfigurations.installer.config.system.build.isoImage;
-        mk-installer-efi = self.nixosConfigurations.installer-wg.config.system.build.mkInstallerEfi;
-      };
-      packages.aarch64-linux.installer-sd = self.nixosConfigurations.installer-sd.config.system.build.sdImage;
+        mk-invite = nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/mk-invite {
+          flake = self;
+          hare = "hare";
+          targets = nixpkgs.lib.mapAttrs (name: t: {
+            inherit (t) platform format;
+            filePath = (inviteConfig name).image.filePath;
+            firmwareOffsetMiB =
+              if t.format == "sd" then (inviteConfig name).sdImage.firmwarePartitionOffset else 0;
+          }) inviteTargets;
+        };
+      }
+      // inviteImages "x86_64-linux";
+      packages.aarch64-linux = inviteImages "aarch64-linux";
 
       nixosConfigurations = {
         kea = nixpkgs.lib.nixosSystem {
@@ -277,17 +328,16 @@
           platform = "x86_64-linux";
           image = "cd-dvd/installation-cd-minimal.nix";
         };
-
-        installer-wg = mkInstaller {
-          platform = "x86_64-linux";
-          image = "netboot/netboot-minimal.nix";
-          extraModules = [ ./modules/installer-wg.nix ];
+      }
+      // nixpkgs.lib.mapAttrs' (name: t: {
+        name = "invite-${name}";
+        value = mkInstaller {
+          inherit (t) platform image;
+          extraModules = [
+            ./modules/invite.nix
+            inviteFormats.${t.format}.module
+          ];
         };
-
-        installer-sd = mkInstaller {
-          platform = "aarch64-linux";
-          image = "sd-card/sd-image-aarch64-installer.nix";
-        };
-      };
+      }) inviteTargets;
     };
 }

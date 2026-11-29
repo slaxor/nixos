@@ -61,3 +61,17 @@ dbg-failed:
 # Journal of one unit for the current boot
 dbg-unit unit:
     journalctl -b -u {{ unit }} --no-pager -n 50
+
+# Dial-home installer for <name>; without a target it lists the targets
+invite name target="" ssid="":
+    nix run .#mk-invite -- {{ quote(name) }} {{ quote(target) }} {{ quote(ssid) }}
+
+# Install flake host <host> onto <name>'s invited machine over the tunnel
+invite-install name host:
+    nix run nixpkgs#nixos-anywhere -- --flake .#{{ host }} \
+      --target-host root@$(ssh hare sudo wg-peers addr invite {{ quote(name) }}) \
+      --generate-hardware-config nixos-generate-config hosts/{{ host }}/hardware-configuration.nix
+
+# Remove <name>'s invite peer from hare
+invite-done name:
+    ssh hare sudo wg-peers del invite {{ quote(name) }}

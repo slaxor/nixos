@@ -42,12 +42,6 @@ in
     wordcraft
   ];
 
-  environment.systemPackages = with craft; [
-    gridcraft
-    photocraft
-    wordcraft
-  ];
-
   services.openssh = {
     enable = true;
     settings = {

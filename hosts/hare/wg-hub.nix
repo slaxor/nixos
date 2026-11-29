@@ -6,7 +6,7 @@ in
   endpoint = "wg.m11s.de:51820";
   network = "10.13.0.0/24";
   inherit kea;
-  install = {
+  invite = {
     subnet = "10.13.0.240/28";
     admins = [ kea ];
   };

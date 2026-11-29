@@ -12,8 +12,11 @@ endpoint=wg.m11s.de:51820
 help() {
   cat >&2 <<'USAGE'
 usage: wg-peers <command> [args]
-  add     <user> <device> [subnet ...]   add peer, generate client config
+  add     <user> <device> [--pubkey <key>] [subnet ...]
+                                         add peer; without --pubkey generate keys and
+                                         a client config, with it print Address and PSK
   del     <user> <device>                remove peer
+  addr    <user> <device>                print the peer's WG address
   list    [user]                         list peers
   useradd <user> <subnet>                add user with WG subnet
   netadd  <subnet> <label>               register LAN network
@@ -169,9 +172,24 @@ cmd_load() {
 }
 
 cmd_add() {
-  local user=${1:?usage: wg-peers add <user> <device> [extra-subnet ...]}
-  local device=${2:?usage: wg-peers add <user> <device> [extra-subnet ...]}
+  local user=${1:?usage: wg-peers add <user> <device> [--pubkey <key>] [extra-subnet ...]}
+  local device=${2:?usage: wg-peers add <user> <device> [--pubkey <key>] [extra-subnet ...]}
   shift 2
+
+  local pubkey="" privkey=""
+  local -a extra=()
+  while (($#)); do
+    case "${1}" in
+    --pubkey)
+      pubkey=${2:?--pubkey needs a key}
+      shift 2
+      ;;
+    *)
+      extra+=("${1}")
+      shift
+      ;;
+    esac
+  done
 
   local dir="${peers_dir}/${user}"
   local conf="${dir}/${device}.conf"
@@ -185,12 +203,15 @@ cmd_add() {
   local ip
   ip=$(next_ip "${subnet}" "${taken[@]+"${taken[@]}"}")
 
-  local privkey pubkey psk allowed_ips
-  privkey=$(wg genkey)
-  pubkey=$(echo "${privkey}" | wg pubkey)
+  if [[ -z "${pubkey}" ]]; then
+    privkey=$(wg genkey)
+    pubkey=$(echo "${privkey}" | wg pubkey)
+  fi
+
+  local psk allowed_ips s
   psk=$(wg genpsk)
   allowed_ips="${ip}/32"
-  for s in "$@"; do
+  for s in "${extra[@]+"${extra[@]}"}"; do
     allowed_ips="${allowed_ips}, ${s}"
   done
 
@@ -205,6 +226,12 @@ CONF
 
   wg addconf "${iface}" "${conf}"
   add_routes "${conf}"
+
+  if [[ -z "${privkey}" ]]; then
+    echo "Address = ${ip}/32"
+    echo "PresharedKey = ${psk}"
+    return 0
+  fi
 
   local client_allowed
   client_allowed=$(client_allowed_ips)
@@ -245,6 +272,14 @@ cmd_del() {
   rm "${conf}"
   wg set "${iface}" peer "${pubkey}" remove
   echo "removed ${user}/${device}"
+}
+
+cmd_addr() {
+  local user=${1:?usage: wg-peers addr <user> <device>}
+  local device=${2:?usage: wg-peers addr <user> <device>}
+  local conf="${peers_dir}/${user}/${device}.conf"
+  [[ -f "${conf}" ]] || die "no such peer: ${user}/${device}"
+  peer_wg_ip "${conf}"
 }
 
 cmd_list() {
@@ -334,6 +369,7 @@ main() {
   load) cmd_load ;;
   add) cmd_add "${@:2}" ;;
   del) cmd_del "${@:2}" ;;
+  addr) cmd_addr "${@:2}" ;;
   list) cmd_list "${@:2}" ;;
   useradd) cmd_useradd "${@:2}" ;;
   netadd) cmd_netadd "${@:2}" ;;

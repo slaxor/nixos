@@ -2,8 +2,8 @@
 let
   hare = import ./address.nix;
   hub = import ./wg-hub.nix;
-  installSubnet = hub.install.subnet;
-  installAdmins = builtins.concatStringsSep ", " hub.install.admins;
+  inviteSubnet = hub.invite.subnet;
+  inviteAdmins = builtins.concatStringsSep ", " hub.invite.admins;
   wgPeers = pkgs.writeShellApplication {
     name = "wg-peers";
     runtimeInputs = [
@@ -27,6 +27,18 @@ in
     "d /etc/wireguard/peers 0700 root root -"
   ];
 
+  security.sudo.extraRules = [
+    {
+      users = [ "slash" ];
+      commands = [
+        {
+          command = "${wgPeers}/bin/wg-peers";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
+
   # sops: keep wg/key, drop the per-user psk secrets after migration
   sops.secrets."wg/key" = { };
 
@@ -40,7 +52,7 @@ in
             type filter hook input priority 0; policy drop;
             ct state established,related accept
             iifname "lo" accept
-            ip saddr ${installSubnet} drop
+            ip saddr ${inviteSubnet} drop
             iifname "wg0" accept
             iifname "cilium_*" accept
             ip6 nexthdr icmpv6 accept
@@ -58,10 +70,10 @@ in
 
           chain forward {
             type filter hook forward priority 0;
-            ip saddr ${installSubnet} ct state established,related accept
-            ip saddr { ${installAdmins} } ip daddr ${installSubnet} accept
-            ip saddr ${installSubnet} drop
-            ip daddr ${installSubnet} drop
+            ip saddr ${inviteSubnet} ct state established,related accept
+            ip saddr { ${inviteAdmins} } ip daddr ${inviteSubnet} accept
+            ip saddr ${inviteSubnet} drop
+            ip daddr ${inviteSubnet} drop
             iifname "wg0" oifname "wg0" accept
           }
 

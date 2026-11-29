@@ -264,3 +264,38 @@ teardown() {
   run cmd_list nobody
   [ "${output}" = "no peers found" ]
 }
+
+# --- cmd_add / cmd_addr ---
+
+wg() {
+  case "${1}" in
+  genpsk) echo "PSK000=" ;;
+  addconf) ;;
+  *) echo "unexpected wg ${*}" >&2; return 1 ;;
+  esac
+}
+
+@test "cmd_add --pubkey: prints address and psk only" {
+  run cmd_add slash pi --pubkey "PUB000="
+  [ "${status}" -eq 0 ]
+  [ "${output}" = $'Address = 10.13.0.18/32\nPresharedKey = PSK000=' ]
+  grep -qx "PublicKey = PUB000=" "${peers_dir}/slash/pi.conf"
+  grep -qx "AllowedIPs = 10.13.0.18/32" "${peers_dir}/slash/pi.conf"
+}
+
+@test "cmd_add --pubkey: extra subnets after the key" {
+  ip() { :; }
+  run cmd_add slash pi --pubkey "PUB000=" 192.168.1.0/24
+  [ "${status}" -eq 0 ]
+  grep -qx "AllowedIPs = 10.13.0.18/32, 192.168.1.0/24" "${peers_dir}/slash/pi.conf"
+}
+
+@test "cmd_addr: known peer" {
+  run cmd_addr slash fritzbox
+  [ "${output}" = "10.13.0.19" ]
+}
+
+@test "cmd_addr: unknown peer" {
+  run cmd_addr slash nope
+  [ "${status}" -eq 1 ]
+}
