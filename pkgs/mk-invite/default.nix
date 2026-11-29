@@ -13,7 +13,7 @@
 }:
 let
   targetNames = lib.concatStringsSep " " (lib.attrNames targets);
-  usage = "usage: mk-invite <name> <target> [wifi ssid]; targets: ${targetNames}";
+  usage = "usage: mk-invite <name> <target>; targets: ${targetNames}";
 
   targetCase = lib.concatStrings (
     lib.mapAttrsToList (name: t: ''
@@ -38,7 +38,6 @@ writeShellApplication {
   text = ''
     name=''${1:-}
     target=''${2:-}
-    ssid=''${3:-}
 
     [ -n "$name" ] || {
       echo "${usage}" >&2
@@ -79,31 +78,6 @@ writeShellApplication {
       echo "PrivateKey = $(cat "$work/key")"
       echo "PresharedKey = $psk"
     } >"$work/files/invite.conf"
-
-    if [ -n "$ssid" ]; then
-      read -rsp "WiFi passphrase for $ssid: " passphrase
-      echo
-      cat >"$work/files/wifi.nmconnection" <<NM
-    [connection]
-    id=$ssid
-    type=wifi
-    autoconnect=true
-
-    [wifi]
-    mode=infrastructure
-    ssid=$ssid
-
-    [wifi-security]
-    key-mgmt=wpa-psk
-    psk=$passphrase
-
-    [ipv4]
-    method=auto
-
-    [ipv6]
-    method=auto
-    NM
-    fi
 
     umask 022
     case "$format" in

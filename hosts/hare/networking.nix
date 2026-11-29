@@ -1,4 +1,9 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 let
   hare = import ./address.nix;
   hub = import ./wg-hub.nix;
@@ -32,7 +37,11 @@ in
       users = [ "slash" ];
       commands = [
         {
-          command = "${wgPeers}/bin/wg-peers";
+          command = "/run/current-system/sw/bin/wg-peers";
+          options = [ "NOPASSWD" ];
+        }
+        {
+          command = "${lib.getExe wgPeers}";
           options = [ "NOPASSWD" ];
         }
       ];

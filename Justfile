@@ -63,8 +63,8 @@ dbg-unit unit:
     journalctl -b -u {{ unit }} --no-pager -n 50
 
 # Dial-home installer for <name>; without a target it lists the targets
-invite name target="" ssid="":
-    nix run .#mk-invite -- {{ quote(name) }} {{ quote(target) }} {{ quote(ssid) }}
+invite name target="":
+    nix run .#mk-invite -- {{ quote(name) }} {{ quote(target) }}
 
 # Install flake host <host> onto <name>'s invited machine over the tunnel
 invite-install name host:

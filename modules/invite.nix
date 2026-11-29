@@ -7,7 +7,6 @@
 let
   hub = import ../hosts/hare/wg-hub.nix;
   keyFile = "${config.invite.dir}/invite.conf";
-  wifiFile = "${config.invite.dir}/wifi.nmconnection";
 
   inviteUp = pkgs.writeShellApplication {
     name = "invite-up";
@@ -48,26 +47,13 @@ in
 {
   options.invite.dir = lib.mkOption {
     type = lib.types.str;
-    description = "Directory on the boot medium holding invite.conf and wifi.nmconnection.";
+    description = "Directory on the boot medium holding invite.conf.";
   };
 
   config = {
     hardware.enableRedistributableFirmware = true;
     networking.networkmanager.enable = true;
     environment.systemPackages = [ pkgs.wireguard-tools ];
-
-    systemd.services.invite-wifi = {
-      description = "WiFi profile from the boot medium";
-      wantedBy = [ "NetworkManager.service" ];
-      before = [ "NetworkManager.service" ];
-      unitConfig.RequiresMountsFor = [ config.invite.dir ];
-      serviceConfig.Type = "oneshot";
-      script = ''
-        if [ -f ${wifiFile} ]; then
-          install -D -m 600 ${wifiFile} /run/NetworkManager/system-connections/invite.nmconnection
-        fi
-      '';
-    };
 
     systemd.services.invite = {
       description = "WireGuard tunnel to hare";
@@ -84,13 +70,20 @@ in
       };
     };
 
+    environment.loginShellInit = ''
+      if [ "$(tty)" = /dev/tty1 ]; then
+        echo "Waiting for the network / Warte auf das Netzwerk ..."
+        while ! nm-online -q -t 30; do
+          nmtui-connect
+        done
+        echo "Online. Sascha takes it from here. / Sascha übernimmt jetzt."
+      fi
+    '';
+
     services.getty.helpLine = lib.mkForce ''
 
       Nothing to do here: Sascha connects to this computer remotely.
       Hier ist nichts zu tun: Sascha verbindet sich aus der Ferne.
-
-      No network cable? Type nmtui and press Enter to pick a WiFi.
-      Kein Netzwerkkabel? nmtui eingeben, Enter drücken und ein WLAN wählen.
     '';
   };
 }
