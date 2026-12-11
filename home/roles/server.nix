@@ -5,5 +5,6 @@
     ../modules/fastfetch.nix
     ../modules/kubernetes.nix
     ../modules/mail.nix
+    ../modules/b3
   ];
 }

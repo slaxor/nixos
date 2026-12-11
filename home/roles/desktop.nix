@@ -23,5 +23,7 @@
     ../modules/audio.nix
     ../modules/sway
     ../modules/syncthing.nix
+    ../modules/b3
+
   ];
 }
