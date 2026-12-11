@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 let
   fonts = {
     gui = {
@@ -23,8 +23,10 @@ in
     ./output.nix
     ./session.nix
     ./window_settings.nix
-    (import ./waybar { inherit fonts; })
+    ./waybar
+    # (import ./waybar { inherit pkgs fonts; })
   ];
+  _module.args.fonts = fonts;
   # 🐧
   wayland.windowManager.sway = {
     enable = true;

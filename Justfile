@@ -4,6 +4,10 @@
 host := `hostname`
 cfg := ".#nixosConfigurations." + host
 
+bump-release new:
+    sed -i -E 's/(nixos-|release-)[0-9]{2}\.[0-9]{2}/\1{{ new }}/g' flake.nix
+    nix flake update
+
 # Build without activating; full log goes to build.log
 dbg-build:
     nh os build --no-nom -- --keep-going | tee build.log
@@ -71,6 +75,10 @@ invite-install name host:
     nix run nixpkgs#nixos-anywhere -- --flake .#{{ host }} \
       --target-host root@$(ssh hare sudo wg-peers addr invite {{ quote(name) }}) \
       --generate-hardware-config nixos-generate-config hosts/{{ host }}/hardware-configuration.nix
+
+# Switch <name>'s invited SD-card system to flake host <host> over the tunnel
+invite-switch name host:
+    nh os switch . -H {{ host }} --target-host root@$(ssh hare sudo -n wg-peers addr invite {{ quote(name) }})
 
 # Remove <name>'s invite peer from hare
 invite-done name:

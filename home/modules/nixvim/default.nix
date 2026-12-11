@@ -1,5 +1,6 @@
 { lib, pkgs, ... }:
 let
+  # nixvim = builtins.getFlake "github:nix-community/nixvim";
   nixvim = builtins.getFlake "github:nix-community/nixvim/e9fbbd56eab78751ba4c166c31a1667042528ced";
   nvim-spell-de-utf8-dictionary = builtins.fetchurl {
     url = "https://ftp.nluug.nl/pub/vim/runtime/spell/de.utf-8.spl";
@@ -23,7 +24,7 @@ let
     "mfg" = "Mit freundlichen Grüßen";
     "8<" = "-----------8<-----------8<-----------8<-----------";
     ">8" = "----------->8----------->8----------->8-----------";
-    "..." = "…";
+    "\..." = "…";
     "retrun" = "return";
     "retunr" = "return";
   };

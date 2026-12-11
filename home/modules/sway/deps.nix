@@ -72,7 +72,6 @@ in
     scrcpy
     seahorse
     signal-desktop
-    # signal-backup
     slurp
     solaar
     spice-vdagent
@@ -95,9 +94,6 @@ in
     vlc
     wallust
     way-displays
-    waybar
-    # waypipe
-    # wayprompt
     wayvnc
     wl-clipboard
     wlay
@@ -326,24 +322,6 @@ in
 
   xdg = {
     autostart.enable = true;
-    configFile = {
-      "waybar".source = ./waybar;
-      # "gtk-3.0/settings.ini".text = ''
-      # [Settings]
-      # gtk-font-name = "${fonts.gui.name} ${fonts.gui.weight} ${fonts.gui.size}";
-      # gtk-theme-name = Adwaita
-      # gtk-icon-theme-name = Adwaita
-      # gtk-cursor-theme-name = Adwaita
-      # gtk-cursor-theme-size = 48
-      # gtk-xft-dpi = 196608  # 196608 = 2.0 * 96 * 1024
-      # '';
-      # "gtk-4.0/settings.ini".text = ''
-      # [Settings]
-      # gtk-font-name = "${fonts.gui.name} ${fonts.gui.weight} ${fonts.gui.size}";
-      # gtk-cursor-theme-size = 48
-      # '';
-    };
-
     desktopEntries = {
       tokodon-handler = {
         name = "Tokodon URI Handler";

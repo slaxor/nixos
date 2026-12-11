@@ -324,6 +324,18 @@
           modules = hareModules ++ [ ./hosts/hare-bubble ];
         };
 
+        ant = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            { nixpkgs.hostPlatform = "aarch64-linux"; }
+            ./modules/base.nix
+            ./modules/nix.nix
+            ./hosts/ant
+            ./users/slash.nix
+            ./users/anna.nix
+          ];
+        };
+
         installer = mkInstaller {
           platform = "x86_64-linux";
           image = "cd-dvd/installation-cd-minimal.nix";

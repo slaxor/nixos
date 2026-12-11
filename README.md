@@ -98,6 +98,12 @@ lists the valid ones.
 `invite-install` needs a host in the flake like `raven`, with a committed placeholder
 `hosts/<host>/hardware-configuration.nix` for nixos-anywhere to overwrite.
 
+An `aarch64-sd` invite is already an installed system on the card, so a Pi is not reinstalled
+but switched: `just invite-switch anna ant`. The host imports `sd-image-aarch64.nix` (same
+partitions and bootloader as the card) and `modules/invite-tunnel.nix` with
+`invite.dir = "/boot/firmware"`, so the tunnel keeps working with the key from the card; see
+`hosts/ant`. Keep the peer as long as the machine should stay reachable.
+
 Invite peers live in `hub.invite.subnet` (`hosts/hare/wg-hub.nix`). hare lets only
 `hub.invite.admins` reach them and drops everything they start themselves. Once, on hare:
 
