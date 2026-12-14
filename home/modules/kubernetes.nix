@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
+    awscli2
     cloud-provider-kind
     cilium-cli
     gnutls
@@ -15,8 +16,14 @@
     kubernetes-kcp
     kubie
     kustomize
+    (pkgs.writeShellScriptBin "garage" ''
+      tty=()
+      if [[ -t 0 && -t 1 ]]; then
+        tty=(-t)
+      fi
+      exec kubectl exec -i "''${tty[@]}" -n m11s-garage deploy/garage -- /garage "$@"
+    '')
   ];
-
   # Kubernetes aliases
   home.shellAliases = {
     k = "${pkgs.kubectl}/bin/kubectl";

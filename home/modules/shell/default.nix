@@ -72,6 +72,14 @@ let
       pkgs.sqlcipher
     ];
   });
+  patch-wrapper = pkgs.writeShellApplication {
+    name = "p";
+    runtimeInputs = [
+      pkgs.git
+      pkgs.coreutils
+    ];
+    text = builtins.readFile ./bin/patch.sh;
+  };
 in
 {
   home = {
@@ -113,6 +121,7 @@ in
       nixos-anywhere
       nixos-generators
       nss_latest
+      patch-wrapper
       picocom
       rclone
       rich-cli

@@ -124,5 +124,8 @@ in
       ];
     };
   };
-
+  systemd.services.gitea-runner-hare.serviceConfig.ExecPaths = [
+    "-/var/lib/gitea-runner"
+    "-/var/lib/private/gitea-runner"
+  ];
 }

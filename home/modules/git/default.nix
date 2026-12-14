@@ -45,6 +45,7 @@ in
         idid = "log --author='${config.me.identity.name} <${config.me.identity.email}>' --reverse --pretty=tformat:'%Cblue%h %Creset%ai %Cgreen%s%Creset'";
         lg = "log --graph --format='%cd %C(yellow)%h%C(red bold)%d%Creset%C(cyan) [%cn]%Creset %s' --date=short --abbrev=10";
         oneline = "log --pretty=oneline";
+        patch = "apply --reject -C1";
         pullall = "!f(){ git pull \"$@\" && git submodule update --init --recursive; }; f";
         st = "status";
         sw = "switch";

@@ -16,10 +16,13 @@
     };
 
     floating.criteria = [
+      { app_id = "^drawplus$"; }
+      { app_id = "^zap$"; }
       { class = "(?i)scrcpy"; }
       { title = "Screen Layout Editor"; }
       { title = "(?i)wlay"; }
       { title = "(?i)yad"; }
+      { title = "(?i)zap"; }
       { title = "(?i)Event Tester"; }
       { title = "(?i)Switch session"; }
       { title = "File Operation Progress"; }

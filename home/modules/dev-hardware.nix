@@ -76,6 +76,12 @@
       device = /dev/serial/by-id/usb-Dangerous_Prototypes_Bus_Pirate_V4_00000001-if00
       color = 1
 
+      [bus-pirate6]
+      pattern = ^bp6$
+      baudrate = 921600
+      device = /dev/serial/by-id/usb-Bus_Pirate_Bus_Pirate_6_6buspirate-if00
+      color = 1
+
       [acm-devices]
       pattern = ^acm([0-9]*)
       baudrate = 115200
