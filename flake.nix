@@ -13,7 +13,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixvim = {
       url = "github:nix-community/nixvim";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     nur = {
       url = "github:nix-community/NUR";
@@ -72,7 +72,7 @@
         ./home/modules/users/slash.nix
         ./home/modules/base
         ./home/modules/git
-        ./home/modules/gpg.nix
+        ./home/modules/gpg
         ./home/modules/lf.nix
         ./home/modules/nixvim
         ./home/modules/shell

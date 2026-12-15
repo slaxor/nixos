@@ -11,10 +11,18 @@ let
     esac
     exec ${pkgs.pinentry-qt}/bin/pinentry-qt "$@"
   '';
+  fix-gpg-lock = pkgs.writeShellApplication {
+    name = "fix-gpg-lock";
+    runtimeInputs = [
+      pkgs.gpg
+    ];
+    text = builtins.readFile ./fix-gpg-lock.sh;
+  };
 in
 {
   home.packages = with pkgs; [
     gnupg
+    fix-gpg-lock
   ];
 
   programs = {

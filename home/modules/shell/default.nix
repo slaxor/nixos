@@ -130,6 +130,7 @@ in
       shellcheck
       shfmt
       signal-cli
+      tea
       timidity
       tmux
       trash-cli
