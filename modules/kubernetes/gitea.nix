@@ -117,11 +117,17 @@ in
         bash
         coreutils
         git
+        lftp
         nix
         nodejs
         openssh
-        lftp
+        sccache
       ];
+      settings.runner.envs = {
+        RUSTC_WRAPPER = "sccache";
+        CARGO_INCREMENTAL = "0";
+        SCCACHE_CACHE_SIZE = "20G";
+      };
     };
   };
   systemd.services.gitea-runner-hare.serviceConfig.ExecPaths = [

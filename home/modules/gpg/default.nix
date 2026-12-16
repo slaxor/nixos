@@ -14,7 +14,7 @@ let
   fix-gpg-lock = pkgs.writeShellApplication {
     name = "fix-gpg-lock";
     runtimeInputs = [
-      pkgs.gpg
+      pkgs.gnupg
     ];
     text = builtins.readFile ./fix-gpg-lock.sh;
   };
