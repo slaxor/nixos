@@ -69,6 +69,8 @@ in
             tcp dport 22 accept
             tcp dport { 25, 143 } accept
             tcp dport { 80, 443 } accept
+            tcp dport 7881 accept # livekit (mpk8s m11s/livekit)
+            udp dport 50100-50200 accept # livekit media
             iifname "wg0" accept
             ip saddr 10.42.0.0/16 accept
             ip saddr 10.43.0.0/16 accept
