@@ -1,9 +1,26 @@
 { pkgs, ... }:
+let
+  garage-remote = pkgs.writeShellApplication {
+    name = "garage";
+    runtimeInputs = [
+      pkgs.kubectl
+    ];
+    text = builtins.readFile ./bin/garage.sh;
+  };
+  occ-remote = pkgs.writeShellApplication {
+    name = "occ";
+    runtimeInputs = [
+      pkgs.kubectl
+    ];
+    text = builtins.readFile ./bin/occ.sh;
+  };
+in
 {
   home.packages = with pkgs; [
     awscli2
     cloud-provider-kind
     cilium-cli
+    garage-remote
     gnutls
     kubernetes-helm
     kind
@@ -16,13 +33,7 @@
     kubernetes-kcp
     kubie
     kustomize
-    (pkgs.writeShellScriptBin "garage" ''
-      tty=()
-      if [[ -t 0 && -t 1 ]]; then
-        tty=(-t)
-      fi
-      exec kubectl exec -i "''${tty[@]}" -n m11s-garage deploy/garage -- /garage "$@"
-    '')
+    occ-remote
   ];
   # Kubernetes aliases
   home.shellAliases = {

@@ -9,6 +9,7 @@ in
   ];
   imports = [
     ./hare-hardware-configuration.nix
+    ./on-dump.nix
     ./networking.nix
     ./backup.nix
     ./notify.nix

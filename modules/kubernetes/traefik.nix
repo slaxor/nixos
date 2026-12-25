@@ -38,6 +38,9 @@ in
             websecure:
               port: 443
               exposedPort: 443
+              transport:
+                respondingTimeouts:
+                  readTimeout: 30m
           ingressClass:
             enabled: true
             isDefaultClass: true

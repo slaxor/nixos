@@ -1,6 +1,7 @@
 #!/bin/sh
 # Recreates hare's disk layout with the UUIDs from hare-hardware-configuration.nix
-# and mounts it on /mnt. Runs inside the NixOS installer: provision.sh /dev/vda
+# and the bind mounts from on-dump.nix, and mounts it on /mnt.
+# Runs inside the NixOS installer: provision.sh /dev/vda
 # Takes the LUKS passphrase from stdin, or asks twice when stdin is a terminal.
 set -eu
 
@@ -58,6 +59,14 @@ mount_all() {
   mount "${disk}2" /mnt/boot
   mount /dev/mapper/data /mnt/home
   mount /dev/mapper/dump /mnt/dump
+  for dir in \
+    /var/lib/borg-k3s-images \
+    /var/lib/borg-pvc-copies \
+    /var/lib/borg-sqlite-dumps \
+    /var/lib/rancher/k3s/storage; do
+    mkdir -p "/mnt/dump${dir}" "/mnt${dir}"
+    mount --bind "/mnt/dump${dir}" "/mnt${dir}"
+  done
 }
 
 read_passphrase

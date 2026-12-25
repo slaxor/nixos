@@ -15,7 +15,7 @@
     ../modules/gfx
     ../modules/gopass.nix
     # ../modules/keepass.nix
-    ../modules/kubernetes.nix
+    ../modules/kubernetes
     # ../modules/librewolf.nix
     ../modules/mail.nix
     ../modules/luxoryitems.nix

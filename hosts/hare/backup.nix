@@ -76,6 +76,10 @@ in
       "/var/lib/rancher/k3s/storage"
     ];
     preHook = ''
+      is_sqlite() {
+        [ ! -s "$1" ] || head -c 15 "$1" | grep -qaF 'SQLite format 3'
+      }
+
       dump_sqlite() {
         ${pkgs.sqlite}/bin/sqlite3 -cmd ".timeout 10000" "$1" ".backup $2" \
           && echo "sqlite ok: $1"
@@ -132,6 +136,7 @@ in
       find /var/lib/rancher/k3s/storage \
         \( -name '*.db' -o -name '*.sqlite' -o -name '*.sqlite3' \) \
         | while read -r db; do
+            is_sqlite "$db" || { echo "not sqlite, skipped: $db"; continue; }
             dest=$(echo "$db" | sed 's|/var/lib/rancher/k3s/storage/||;s|/|__|g')
             dump_sqlite "$db" "/var/lib/borg-sqlite-dumps/$dest" || exit 1
           done
