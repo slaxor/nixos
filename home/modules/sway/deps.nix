@@ -22,6 +22,15 @@ let
       '/^(no_mangle_generic_items|repr_transparent_non_zst_fields|elided_lifetimes_in_associated_constant)[[:space:]]*=/d' {} +
     '';
   });
+  swaywininfo = pkgs.writeShellApplication {
+    name = "swaywininfo";
+    runtimeInputs = with pkgs; [
+      sway
+      jq
+      slurp
+    ];
+    text = builtins.readFile ./bin/swaywininfo.sh;
+  };
 in
 {
   home.packages = with pkgs; [
@@ -54,6 +63,7 @@ in
     gucharmap
     gvfs
     halloy
+    hyprpicker
     inkscape
     libappindicator
     libnotify
@@ -78,6 +88,7 @@ in
     swappy
     swaybg
     swayimg
+    swaywininfo
     transmission_4-gtk
     tray-tui
     tuba
