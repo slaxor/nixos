@@ -25,7 +25,6 @@
     yaziPlugins.projects
     yaziPlugins.recycle-bin
     yaziPlugins.relative-motions
-    yaziPlugins.restore
     yaziPlugins.rich-preview
     yaziPlugins.rsync
     yaziPlugins.smart-enter
@@ -40,7 +39,5 @@
     yaziPlugins.yatline
     yaziPlugins.yatline-catppuccin
     yaziPlugins.yatline-githead
-    ripgrep
-    fd
   ];
 }

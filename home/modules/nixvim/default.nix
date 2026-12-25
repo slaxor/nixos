@@ -1,7 +1,8 @@
 { lib, pkgs, ... }:
 let
+  nixvim = builtins.getFlake "github:nix-community/nixvim/073d2ee99c5de9550b2b9ee597abf9dd7eadefca";
   # nixvim = builtins.getFlake "github:nix-community/nixvim";
-  nixvim = builtins.getFlake "github:nix-community/nixvim/e9fbbd56eab78751ba4c166c31a1667042528ced";
+  # nixvim = builtins.getFlake "github:nix-community/nixvim/e9fbbd56eab78751ba4c166c31a1667042528ced";
   nvim-spell-de-utf8-dictionary = builtins.fetchurl {
     url = "https://ftp.nluug.nl/pub/vim/runtime/spell/de.utf-8.spl";
     sha256 = "sha256:1ld3hgv1kpdrl4fjc1wwxgk4v74k8lmbkpi1x7dnr19rldz11ivk";
@@ -41,7 +42,8 @@ in
   programs.nixvim = {
     enable = true;
     nixpkgs.pkgs = pkgs;
-    colorschemes.habamax.enable = true;
+    colorschemes.ayu.enable = true;
+    colorschemes.kanagawa.enable = true;
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
@@ -271,7 +273,9 @@ in
       commentary.enable = true;
       conform-nvim = {
         enable = true;
-        notify_on_error = true;
+        # autoInstall = true;
+        # autoLoad = true;
+        # lazyLoad = true;
         settings = {
           format_on_save = {
             timeout_ms = 1000;
@@ -325,7 +329,10 @@ in
           gopls.enable = true;
           nil_ls = {
             enable = true;
-            autoEvalInputs = true;
+            # autoEvalInputs = true;
+            # autostart
+            # extraOptions
+            # rootMarker
             settings = {
               nix.flake.autoArchive = true;
               formatting.command = [ (lib.getExe pkgs.nixfmt) ];
@@ -359,10 +366,8 @@ in
         fromSnipmate = [ { paths = ./nvim/snippets; } ];
       };
       markdown-preview.enable = true;
-      multiple-cursors-nvim.enable = true;
-      ollama-nvim = true;
       otter.enable = true;
-      qmk-nvim.enable = true;
+      # qmk-nvim.enable = true;
       toggleterm.enable = true;
       treesitter = {
         enable = true;

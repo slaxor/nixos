@@ -16,13 +16,15 @@
     };
 
     floating.criteria = [
-      { app_id = "^drawplus$"; }
-      { app_id = "^zap$"; }
+      { app_id = "^rsdraw$"; }
+      { app_id = "^rsfiler$"; }
+      { app_id = "^rsined$"; }
+      { app_id = "^rsscore$"; }
+      { app_id = "^rstext$"; }
       { class = "(?i)scrcpy"; }
       { title = "Screen Layout Editor"; }
       { title = "(?i)wlay"; }
       { title = "(?i)yad"; }
-      { title = "(?i)zap"; }
       { title = "(?i)Event Tester"; }
       { title = "(?i)Switch session"; }
       { title = "File Operation Progress"; }

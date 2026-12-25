@@ -63,14 +63,16 @@ in
         clock = {
           # timezone = "Europe/Berlin";
           # tooltip-format = "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>";
-          # format = "<big>{:%a %d.%m.%y %H:%M}</big>";
+          # tooltip-format = "<tt><small>{calendar}</small></tt>";
+          # tooltip-format = "{calendar}";
+          format = "<big>{:%a %d.%m.%y %H:%M}</big>";
 
-          format = "{: %H:%M:%S 󰸘 %F}";
+          # format = "{: %H:%M:%S 󰸘 %F}";
           interval = 60;
-          format-alt = "{:%A, %B %d, %Y (%R) %Z}  ";
+          # format-alt = "{:%A, %B %d, %Y (%R) %Z}  ";
           # //        tooltip-format = "<span size='12pt' font='Sarasa Mono SC'>{calendar}</span>";
-          tooltip-format = "<small><tt>{calendar}</tt></small>";
-          # //        tooltip-format = "{tz_list}<small><tt>{calendar}</tt></small>\n{:%Ec}";
+          # tooltip-format = "<small><tt>{calendar}</tt></small>";
+          tooltip-format = "<big><tt>{calendar}</tt></big>";
           timezones = [
             ""
             "Europe/Berlin"
@@ -82,11 +84,11 @@ in
             weeks-pos = "right";
             on-scroll = 1;
             format = {
-              months = "<span color='#ffead3'><b>{}</b></span>";
-              days = "<span color='#ecc6d9'><b>{}</b></span>";
-              weeks = "<span color='#99ffdd'><b>W{:%U}</b></span>";
-              weekdays = "<span color='#ffcc66'><b>{}</b></span>";
-              today = "<span color='#ff6699'><b><u>{}</u></b></span>";
+              days = "<span color='#15181d'><b>{}</b></span>";
+              months = "<span color='#446161'><b>{}</b></span>";
+              today = "<span color='#15181d' background='#9b59b6'><b>{}</b></span>";
+              weekdays = "<span color='#f0932b'><b>{}</b></span>";
+              weeks = "<span color='#2980b9'><b>W{:%U}</b></span>"; # #296919
             };
           };
           actions = {

@@ -121,12 +121,14 @@ in
         fi
       '';
     });
+
     profiles = {
       default = {
         id = 0;
         isDefault = true;
         settings = hardenedSettings // {
           "pdfjs.disabled" = true;
+          "xpinstall.signatures.required" = false;
         };
         extensions.packages = fullExtensions;
       };
@@ -135,6 +137,7 @@ in
         id = 1;
         settings = hardenedSettings // {
           "pdfjs.disabled" = true;
+          "xpinstall.signatures.required" = false;
         };
         extensions.packages = workExtensions;
       };
@@ -150,6 +153,7 @@ in
         id = 3;
         settings = hardenedSettings // {
           "pdfjs.disabled" = true;
+          "xpinstall.signatures.required" = false;
         };
         extensions.packages = fullExtensions;
       };

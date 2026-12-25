@@ -9,7 +9,6 @@
     bc
     bcachefs-tools
     bluetuith
-    bridge-utils
     coreutils
     ctags
     dconf
@@ -29,6 +28,7 @@
     ntfs3g
     pciutils
     plocate
+    ripgrep
     shellcheck
     sops
     udftools
