@@ -131,7 +131,7 @@ in
             name = "git";
             path = "~/git/";
             # preview_command = "bat --no-paging -n --line-range 2:27 flake.nix";
-            startup_command = "yazi";
+            startup_command = "y";
           }
           {
             name = "m11s";

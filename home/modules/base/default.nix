@@ -8,7 +8,6 @@
       aspell
       aspellDicts.de
       aspellDicts.en
-      bsdgames
       bubblewrap
       direnv
       fastfetch
@@ -18,15 +17,12 @@
       gnutls
       gojq
       gomplate
-      graphviz-nox
       htop
       imagemagick
       jq
       just
       libqalculate
       libressl
-      lilypond
-      mermaid-cli
       miller # data manipulation for csv,json etc.
       nh
       nix-your-shell
@@ -39,19 +35,14 @@
       pkg-config
       qrencode
       rclone
-      signal-cli
       tcpdump
       tcpflow
       tcping-rs
       tcpreplay
       tcptraceroute
-      timidity
-      tinymist
       tmux
       trash-cli
-      typst
       udev
-      udiskie
       unzip
       usbutils
       yq

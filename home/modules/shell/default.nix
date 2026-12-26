@@ -66,12 +66,6 @@ let
   # ];
   # text = builtins.readFile ./bin/ripdvd.sh;
   # };
-  gurk-rs = pkgs.gurk-rs.overrideAttrs (old: {
-    buildInputs = (old.buildInputs or [ ]) ++ [
-      pkgs.sqlite
-      pkgs.sqlcipher
-    ];
-  });
   patch-wrapper = pkgs.writeShellApplication {
     name = "p";
     runtimeInputs = [
@@ -84,10 +78,8 @@ in
 {
   home = {
     packages = with pkgs; [
-      alsa-utils
       asciinema
       asciinema-scene
-      asciiquarium-transparent
       aspell
       aspellDicts.de
       aspellDicts.en
@@ -106,13 +98,11 @@ in
       glow
       gnutls
       gojq
-      gurk-rs
       htop
       imagemagick
       just
       libqalculate
       lnav
-      mermaid-cli
       moreutils
       mosquitto
       nh
@@ -126,16 +116,11 @@ in
       rclone
       rich-cli
       # ripdvd
-      screenkey
       shellcheck
       shfmt
-      signal-cli
       tea
-      timidity
       tmux
       trash-cli
-      typst
-      udiskie
       unzip
       usbutils
       viewsqlite
