@@ -7,7 +7,6 @@
     cilium-cli
     k9s
     krew
-    ktop
     kubecolor
     kubectx
     kubelogin
