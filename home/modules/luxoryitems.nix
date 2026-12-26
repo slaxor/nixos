@@ -33,7 +33,6 @@ in
     udiskie
     # toot
     tut
-    stu
     s3fs
     s3proxy
   ];

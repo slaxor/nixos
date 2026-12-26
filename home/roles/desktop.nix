@@ -19,6 +19,7 @@
     # ../modules/librewolf.nix
     ../modules/mail.nix
     ../modules/luxoryitems.nix
+    ../modules/nixvim/ide.nix
     ../modules/nzb.nix
     ../modules/audio.nix
     ../modules/sway

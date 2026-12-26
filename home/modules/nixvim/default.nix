@@ -49,6 +49,7 @@ in
     colorschemes.ayu.enable = true;
     colorschemes.kanagawa.enable = true;
     defaultEditor = true;
+    luaLoader.enable = true;
     viAlias = true;
     vimAlias = true;
     vimdiffAlias = true;
@@ -64,10 +65,7 @@ in
       }) insert-abbrevs
       ++ [
         {
-          mode = [
-            "i"
-            "n"
-          ];
+          mode = "n";
           key = "<leader>p";
           action = "<cmd>lua InsertPassword()<cr>";
           options = {
@@ -221,23 +219,12 @@ in
       termguicolors = true;
     };
     plugins = {
-      bacon = {
-        enable = true;
-        settings = {
-          quickfix = {
-            enabled = false;
-            event_trigger = true;
-          };
-        };
-      };
       # diagram.enable = true;
       # multicursor-nvim.enable = true;
       # origami.enable = true;
       abolish.enable = true;
       barbar.enable = true;
-      blink-ripgrep.enable = true;
       bufdelete.enable = true;
-      ccc.enable = true;
       cmp = {
         enable = true;
         settings = {
@@ -255,17 +242,6 @@ in
             { name = "nvim_lsp"; }
             { name = "luasnip"; }
           ];
-        };
-      };
-      colorizer = {
-        enable = true;
-        settings = {
-          filetypes = [ "*" ];
-          user_default_options = {
-            css = true;
-            tailwind = "lsp";
-            mode = "background";
-          };
         };
       };
       comment = {
@@ -286,51 +262,20 @@ in
             lsp_format = "fallback";
           };
           formatters_by_ft = {
-            go = [
-              "gofumpt"
-              "goimports"
-            ];
-            lua = [ "stylua" ];
             nix = [ "nixfmt" ];
             sh = [ "shfmt" ];
             just = [ "just" ]; # just --fmt
-            typst = [ "typstyle" ];
           };
-          extraPackages = with pkgs; [
-            gofumpt
-            gotools
-            nixfmt
-            shfmt
-            stylua
-          ];
         };
       };
-      dap-disasm.enable = true;
-      dap-go.enable = true;
-      dap-lldb.enable = true;
-      dap-python.enable = true;
-      dap-rr.enable = true;
-      dap-ui.enable = true;
-      dap-view.enable = true;
-      dap-virtual-text.enable = true;
-      dap.enable = true;
-      debugprint.enable = true;
-      devdocs.enable = true;
-      diffview.enable = true;
       direnv.enable = true;
-      emmet.enable = true;
       fidget.enable = true;
       fzf-lua.enable = true;
-      glow.enable = true;
-      helm.enable = true;
-      hex.enable = true;
       just.enable = true;
-      lf.enable = true;
       lsp = {
         enable = true;
         servers = {
           bashls.enable = true;
-          gopls.enable = true;
           nil_ls = {
             enable = true;
             # autoEvalInputs = true;
@@ -342,22 +287,7 @@ in
               formatting.command = [ (lib.getExe pkgs.nixfmt) ];
             };
           };
-          pyright.enable = true;
-          lua_ls = {
-            enable = true;
-            settings = {
-              runtime.version = "LuaJIT";
-              diagnostics.globals = [ "vim" ];
-              workspace = {
-                checkThirdParty = false;
-                library.__raw = ''vim.api.nvim_get_runtime_file("", true)'';
-              };
-            };
-          };
           yamlls.enable = true;
-          marksman.enable = true;
-          helm_ls.enable = true;
-          efm.enable = true;
         };
         keymaps.lspBuf = {
           gd = "definition";
@@ -369,9 +299,6 @@ in
         enable = true;
         fromSnipmate = [ { paths = ./nvim/snippets; } ];
       };
-      markdown-preview.enable = true;
-      otter.enable = true;
-      # qmk-nvim.enable = true;
       toggleterm.enable = true;
       treesitter = {
         enable = true;
@@ -448,9 +375,6 @@ in
         enable = true;
         settings.enable_autocmd = false;
       };
-      typst-preview.enable = true;
-      typst-vim.enable = true;
-      vim-css-color.enable = true;
       web-devicons.enable = true;
       yazi.enable = true;
     };
@@ -459,7 +383,6 @@ in
       SudoEdit-vim
       file-line
       vim-visual-increment
-      qmk-nvim
     ];
 
     extraConfigLua = ''
