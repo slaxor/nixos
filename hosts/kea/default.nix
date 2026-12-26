@@ -62,6 +62,7 @@ in
     ./hardware-configuration.nix
     ./charge-limit.nix
     ./network.nix
+    ./sccache.nix
     ../../modules/bubble-netns.nix
   ];
 

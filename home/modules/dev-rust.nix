@@ -16,6 +16,7 @@ in
     rustup
     probe-rs-tools
     elf2uf2-rs
+    sccache
     mdbook
     mdbook-pdf
     mdbook-epub
@@ -25,4 +26,9 @@ in
     # rust-script
     # rust-analyzer
   ];
+
+  home.sessionVariables = {
+    RUSTC_WRAPPER = "sccache";
+    SCCACHE_CACHE_SIZE = "20G";
+  };
 }
