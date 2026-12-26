@@ -3,13 +3,16 @@ let
   hare = import ./address.nix;
 in
 {
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    min-free = 30 * 1024 * 1024 * 1024;
+    max-free = 50 * 1024 * 1024 * 1024;
+  };
   imports = [
     ./hare-hardware-configuration.nix
-    ./on-dump.nix
     ./networking.nix
     ./backup.nix
     ./notify.nix

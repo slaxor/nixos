@@ -38,14 +38,19 @@
 
   boot.initrd.luks.devices."data".device = "/dev/disk/by-uuid/d5da6cc5-3825-4e6e-ae94-6352996bd381";
 
-  fileSystems."/dump" = {
+  fileSystems."/var" = {
     device = "/dev/mapper/dump";
     fsType = "ext4";
   };
 
   boot.initrd.luks.devices."dump".device = "/dev/disk/by-uuid/65b0c52e-3813-41e2-b8e9-61d7a7c815b3";
 
-  swapDevices = [ ];
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024;
+    }
+  ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

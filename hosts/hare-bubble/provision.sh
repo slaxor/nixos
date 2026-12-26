@@ -1,6 +1,6 @@
 #!/bin/sh
 # Recreates hare's disk layout with the UUIDs from hare-hardware-configuration.nix
-# and the bind mounts from on-dump.nix, and mounts it on /mnt.
+# and mounts it on /mnt.
 # Runs inside the NixOS installer: provision.sh /dev/vda
 # Takes the LUKS passphrase from stdin, or asks twice when stdin is a terminal.
 set -eu
@@ -15,9 +15,9 @@ partition() {
   parted -s "${disk}" -- mklabel gpt \
     mkpart bios 1MiB 2MiB set 1 bios_grub on \
     mkpart boot ext4 2MiB 1GiB \
-    mkpart root 1GiB 150GiB \
-    mkpart data 150GiB 250GiB \
-    mkpart dump 250GiB 100%
+    mkpart root 1GiB 60GiB \
+    mkpart data 60GiB 150GiB \
+    mkpart dump 150GiB 100%
   udevadm settle
 }
 
@@ -55,18 +55,10 @@ luks_ext4() {
 
 mount_all() {
   mount /dev/mapper/root /mnt
-  mkdir -p /mnt/boot /mnt/home /mnt/dump
+  mkdir -p /mnt/boot /mnt/home /mnt/var
   mount "${disk}2" /mnt/boot
   mount /dev/mapper/data /mnt/home
-  mount /dev/mapper/dump /mnt/dump
-  for dir in \
-    /var/lib/borg-k3s-images \
-    /var/lib/borg-pvc-copies \
-    /var/lib/borg-sqlite-dumps \
-    /var/lib/rancher/k3s/storage; do
-    mkdir -p "/mnt/dump${dir}" "/mnt${dir}"
-    mount --bind "/mnt/dump${dir}" "/mnt${dir}"
-  done
+  mount /dev/mapper/dump /mnt/var
 }
 
 read_passphrase
