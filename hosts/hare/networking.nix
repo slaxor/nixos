@@ -55,6 +55,11 @@ in
     firewall.enable = false; # disable the iptables-based firewall
     nftables = {
       enable = true;
+      flushRuleset = false;
+      extraDeletions = ''
+        table inet filter
+        delete table inet filter
+      '';
       ruleset = ''
         table inet filter {
           chain input {

@@ -38,6 +38,7 @@
         "--disable=servicelb"
         "--disable=traefik"
         "--flannel-backend=none"
+        "--kube-controller-manager-arg=terminated-pod-gc-threshold=10"
         "--node-ip=10.13.0.1"
         "--tls-san=10.13.0.1"
       ];
@@ -60,21 +61,5 @@
         bind-interfaces = true; # wichtig: sonst ignoriert dnsmasq listen-address teilweise
       };
     };
-  };
-
-  systemd.services.cilium-interface-cleanup = {
-    description = "Clean up lingering Cilium and Flannel interfaces";
-    before = [ "k3s.service" ];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-    };
-    script = ''
-      ${pkgs.iproute2}/bin/ip link delete cilium_vxlan 2>/dev/null || true
-      ${pkgs.iproute2}/bin/ip link delete cilium_net 2>/dev/null || true
-      ${pkgs.iproute2}/bin/ip link delete cilium_host 2>/dev/null || true
-      ${pkgs.iproute2}/bin/ip link delete flannel.1 2>/dev/null || true
-    '';
   };
 }

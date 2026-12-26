@@ -1,4 +1,7 @@
 { pkgs, ... }:
+let
+  hubbleFqdn = "hubble.int.m11s.de";
+in
 {
   systemd.tmpfiles.rules = [
     "L+ /var/lib/rancher/k3s/server/manifests/cilium.yaml - - - - ${pkgs.writeText "cilium-helmchart.yaml" ''
@@ -30,13 +33,18 @@
               listenHost: "0.0.0.0"
             ui:
               enabled: true
-              service:
-                type: ClusterIP
-                externalIPs:
-                  - "10.13.0.1"
-                ports:
-                  - port: 12000
-                    targetPort: 8081
+              ingress:
+                enabled: true
+                className: traefik
+                annotations:
+                  cert-manager.io/cluster-issuer: letsencrypt-internal
+                  traefik.ingress.kubernetes.io/router.middlewares: traefik-wireguard-only@kubernetescrd
+                hosts:
+                  - ${hubbleFqdn}
+                tls:
+                  - secretName: hubble-ui-tls
+                    hosts:
+                      - ${hubbleFqdn}
     ''}"
   ];
 }
