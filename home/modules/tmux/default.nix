@@ -1,10 +1,17 @@
 { pkgs, ... }:
-# let
-# fdCmd = "${pkgs.fd}/bin/fd --search-path git.int.m11s.de/slaxor --search-path git.int.m11s.de/microprojects --search-path github.com/slaxor --type d --changed-within 52w --follow --max-depth 1";
-# in
+let
+  sesh-rename = pkgs.writeShellApplication {
+    name = "sesh-rename";
+    runtimeInputs = [
+      pkgs.tmux
+    ];
+    text = builtins.readFile ./bin/sesh-rename.sh;
+  };
+in
 {
   home.packages = with pkgs; [
     sesh
+    sesh-rename
     fzf
   ];
 
@@ -79,7 +86,7 @@
       bind-key "s" run-shell "sesh connect \"$(
         sesh list --icons | fzf-tmux -p 80%,70% \
           --no-sort --ansi --border-label ' sesh ' --prompt 'all: ' \
-          --header '  ^a all ^t tmux ^g configs ^x zoxide ^d tmux kill ^f find' \
+          --header '  ^a all ^t tmux ^g configs ^x zoxide ^d tmux kill ^r rename ^f find' \
           --bind 'tab:down,btab:up' \
           --bind 'ctrl-a:change-prompt(all:  )+reload(sesh list --icons)' \
           --bind 'ctrl-t:change-prompt(tplt:  )+reload(sesh list -t --icons)' \
@@ -87,6 +94,7 @@
           --bind 'ctrl-x:change-prompt(dir:  )+reload(sesh list -z --icons)' \
           --bind 'ctrl-f:change-prompt(find:  )+reload(fd -H -d 2 -t d -E .Trash . ~)' \
           --bind 'ctrl-d:execute(tmux kill-session -t {2..})+change-prompt(all: )+reload(sesh list --icons)' \
+          --bind 'ctrl-r:execute(sesh-rename {2..})+change-prompt(all: )+reload(sesh list --icons)' \
           --preview-window 'right:55%' \
           --preview 'sesh preview {}'
       )\""
@@ -102,6 +110,7 @@
   programs = {
     sesh = {
       enable = true;
+      enableTmuxIntegration = false;
       settings = {
         blacklist = [ "scratch" ];
         dir_length = 2;
@@ -118,6 +127,12 @@
             + "--color=always --git -b {}";
         };
         session = [
+          {
+            name = "git";
+            path = "~/git/";
+            # preview_command = "bat --no-paging -n --line-range 2:27 flake.nix";
+            startup_command = "yazi";
+          }
           {
             name = "m11s";
             path = "~/work/microprojects/Microprojects_GmbH";
