@@ -1,5 +1,10 @@
 { lib, pkgs, ... }:
 let
+  e = pkgs.writeShellApplication {
+    name = "e";
+    runtimeInputs = [ pkgs.coreutils ];
+    text = builtins.readFile ./bin/e.sh;
+  };
   nixvim = builtins.getFlake "github:nix-community/nixvim/073d2ee99c5de9550b2b9ee597abf9dd7eadefca";
   # nixvim = builtins.getFlake "github:nix-community/nixvim";
   # nixvim = builtins.getFlake "github:nix-community/nixvim/e9fbbd56eab78751ba4c166c31a1667042528ced";
@@ -37,8 +42,7 @@ let
 in
 {
   imports = [ nixvim.homeModules.nixvim ];
-  # home.packages = with pkgs; [
-  # ];
+  home.packages = [ e ];
   programs.nixvim = {
     enable = true;
     nixpkgs.pkgs = pkgs;

@@ -360,25 +360,11 @@
     },
     "nixpkgs_10": {
       "locked": {
-        "lastModified": 1758035966,
-        "narHash": "sha256-qqIJ3yxPiB0ZQTT9//nFGQYn8X/PBoJbofA7hRKZnmE=",
-        "rev": "8d4ddb19d03c65a36ad8d189d001dc32ffb0306b",
-        "revCount": 862643,
-        "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.862643%2Brev-8d4ddb19d03c65a36ad8d189d001dc32ffb0306b/01995b50-95e4-7d71-b9c1-6826ce5699df/source.tar.gz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://flakehub.com/f/NixOS/nixpkgs/0.1"
-      }
-    },
-    "nixpkgs_11": {
-      "locked": {
-        "lastModified": 1797808816,
-        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
+        "lastModified": 1797992934,
+        "narHash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
+        "rev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d",
         "type": "github"
       },
       "original": {
@@ -620,7 +606,6 @@
         "nixvim": "nixvim",
         "nur": "nur",
         "ppk2_tool": "ppk2_tool",
-        "slaxor-editor": "slaxor-editor",
         "slaxor-replace": "slaxor-replace",
         "slaxor-templates": "slaxor-templates",
         "sops-nix": "sops-nix"
@@ -713,48 +698,30 @@
         ]
       },
       "locked": {
-        "lastModified": 1798014919,
-        "narHash": "sha256-4m/NAlL71jUFV8QtEXgkGdoc/516M5gFCFRbtz29cYs=",
+        "lastModified": 1798188568,
+        "narHash": "sha256-zR9G53h4TAvsmN52sMBS+rL/vtlmomckxqg9Fj0D1aY=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "cbb147b0c1ba528cf4cf888be59d4b236ed0c59f",
+        "rev": "cd348bd66904e06aa4b086710f02488146d47b65",
         "type": "github"
       },
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "slaxor-editor": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_10"
-      },
-      "locked": {
-        "lastModified": 1792073926,
-        "narHash": "sha256-gUkXkREPeLerjhN0c7iXUaxC72KQjJyAnJk0lf3x0P4=",
-        "owner": "slaxor",
-        "repo": "editor",
-        "rev": "1890511416cf312480b5c3344d85db248a367c9d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "slaxor",
-        "repo": "editor",
         "type": "github"
       }
     },
     "slaxor-replace": {
       "inputs": {
-        "nixpkgs": "nixpkgs_11",
+        "nixpkgs": "nixpkgs_10",
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1798120081,
-        "narHash": "sha256-FRxM4v0zR+VM3Qn/t/0gZBfGT/s2twU0i2wxclxLamA=",
+        "lastModified": 1798255793,
+        "narHash": "sha256-qwZJW/MeWBjJKzjdvtYebhGtjstt02eDMpbB87PKHEU=",
         "owner": "slaxor",
         "repo": "replace",
-        "rev": "26c1d316c93c4f1df7fae6341490bb574f5785ac",
+        "rev": "716b9e30417b696b25d0e0300d6e0ba89cae8231",
         "type": "github"
       },
       "original": {

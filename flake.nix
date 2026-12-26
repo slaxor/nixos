@@ -29,7 +29,6 @@
     };
     fterm.url = "github:slaxor/fterm";
     ppk2_tool.url = "github:slaxor/ppk2_tool";
-    slaxor-editor.url = "github:slaxor/editor";
     slaxor-replace.url = "github:slaxor/replace";
     slaxor-templates = {
       url = "github:slaxor/templates";
@@ -47,7 +46,6 @@
       self,
       nixpkgs,
       home-manager,
-      slaxor-editor,
       slaxor-replace,
       craft-nix,
       fterm,
@@ -102,7 +100,6 @@
         { pkgs, ... }:
         {
           environment.systemPackages = [
-            slaxor-editor.packages.${pkgs.stdenv.hostPlatform.system}.default
             slaxor-replace.packages.${pkgs.stdenv.hostPlatform.system}.default
             (pkgs.writeShellApplication {
               name = "mkprj";

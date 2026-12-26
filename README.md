@@ -43,7 +43,6 @@ the shared base (`hmBase`), a role (`home/roles/<role>.nix`) and the host
 | `nur`                 | Nix User Repository overlay                   |
 | `sops-nix`            | secrets                                       |
 | `nix-index-database`  | prebuilt index for `,` (comma)                |
-| `slaxor-editor`       | own tool, installed system-wide               |
 | `slaxor-replace`      | own tool, installed system-wide               |
 | `kai`                 | fork of Kai with NixOS packaging (kea only)   |
 
