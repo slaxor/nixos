@@ -11,7 +11,7 @@ let
       name = "FiraCode Nerd Font Mono";
       # name = "Iosevka Nerd Font Mono";
       weight = "Light";
-      size = "14";
+      size = "12";
     };
   };
 in
